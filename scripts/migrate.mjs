@@ -15,6 +15,8 @@ const client = new pg.Client({ connectionString: url });
 await client.connect();
 
 try {
+  await client.query("select pg_advisory_lock(7272741)");
+
   await client.query(
     `create table if not exists schema_migrations (
        name text primary key,
